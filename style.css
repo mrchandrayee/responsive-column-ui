@@ -1,0 +1,255 @@
+* {
+  box-sizing: border-box;
+}
+
+:root {
+  color-scheme: dark;
+  font-family: Inter, Arial, Helvetica, sans-serif;
+  background: #090b0e;
+  color: #f4f7f8;
+}
+
+html,
+body {
+  min-width: 320px;
+  min-height: 100%;
+  margin: 0;
+}
+
+body {
+  min-height: 100vh;
+  background:
+    radial-gradient(ellipse at 50% 45%, rgba(22, 30, 38, 0.35), transparent 65%),
+    #090b0e;
+}
+
+.page {
+  display: flex;
+  flex-direction: column;
+  min-height: 100vh;
+  width: min(100% - 36px, 1040px);
+  margin: 0 auto;
+  padding: 36px 0 24px;
+}
+
+.heading {
+  margin-bottom: 30px;
+  text-align: center;
+}
+
+.heading h1 {
+  margin: 0;
+  color: #b5d5ff;
+  font-size: clamp(21px, 3.5vw, 30px);
+  font-weight: 750;
+  letter-spacing: -0.7px;
+  text-shadow: 0 0 10px rgba(69, 140, 255, 0.55);
+}
+
+/* Four equal columns; hover changes flex growth. */
+.gallery-container {
+  display: flex;
+  width: 100%;
+  height: min(68vh, 510px);
+  min-height: 310px;
+  overflow: hidden;
+  border: 1px solid rgba(221, 231, 240, 0.72);
+  background: #11161b;
+}
+
+.column {
+  /* Transcribed from the visible editor in the video. */
+  flex-grow: 1;
+  flex-basis: 0;
+  height: 100%;
+  min-width: 0;
+  position: relative;
+  overflow: hidden;
+  cursor: pointer;
+  transition:
+    flex-grow 0.65s cubic-bezier(0.2, 0.75, 0.25, 1),
+    filter 0.65s ease,
+    opacity 0.65s ease;
+}
+
+.design {
+  background: #ff5961;
+  color: #fff;
+}
+
+.develop {
+  background: #43bdb5;
+  color: #f4ffff;
+}
+
+.deploy {
+  background: #36a8c4;
+  color: #f1fcff;
+}
+
+.deliver {
+  background: #8bc6ad;
+  color: #f7fffa;
+}
+
+.column-content {
+  position: relative;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  height: 100%;
+  min-width: 210px;
+  padding: 22px;
+  opacity: 0.9;
+  transition: padding 0.5s ease, opacity 0.5s ease;
+}
+
+.number {
+  position: absolute;
+  top: 20px;
+  left: 22px;
+  font-size: clamp(21px, 3vw, 34px);
+  line-height: 1;
+  font-weight: 300;
+  opacity: 0.82;
+}
+
+.column h2 {
+  margin: 0 0 8px;
+  font-size: clamp(15px, 2vw, 22px);
+  font-weight: 700;
+  letter-spacing: -0.4px;
+}
+
+.column p {
+  max-width: 250px;
+  margin: 0;
+  font-size: 12px;
+  line-height: 1.55;
+  opacity: 0.82;
+}
+
+.open-mark {
+  position: absolute;
+  top: 20px;
+  right: 18px;
+  font-size: 18px;
+  opacity: 0;
+  transform: translate(-5px, 5px);
+  transition: opacity 0.35s ease, transform 0.35s ease;
+}
+
+/* Exact hover selectors and values visible in the recording. */
+.gallery-container:hover .column:hover {
+  flex-grow: 2;
+}
+
+.gallery-container:hover .column:not(:hover) {
+  flex-grow: 0.6;
+  filter: brightness(0.6);
+}
+
+.gallery-container:hover .column:hover .open-mark,
+.column:focus-visible .open-mark {
+  opacity: 1;
+  transform: translate(0, 0);
+}
+
+.column:focus-visible {
+  outline: 3px solid #fff;
+  outline-offset: -5px;
+}
+
+.instruction {
+  margin: 15px 0 0;
+  text-align: center;
+  color: #7e8a94;
+  font-size: 10px;
+}
+
+footer {
+  margin-top: auto;
+  padding-top: 30px;
+  text-align: center;
+  color: #59636d;
+  font-size: 8px;
+  letter-spacing: 2px;
+}
+
+@media (max-width: 640px) {
+  .page {
+    width: min(100% - 24px, 500px);
+    padding-top: 25px;
+  }
+
+  .heading {
+    margin-bottom: 20px;
+  }
+
+  .gallery-container {
+    flex-direction: column;
+    height: min(70vh, 600px);
+    min-height: 420px;
+  }
+
+  .column {
+    flex-grow: 1;
+    flex-basis: 0;
+    width: 100%;
+    min-height: 0;
+    transition:
+      flex-grow 0.55s ease,
+      filter 0.55s ease;
+  }
+
+  .column-content {
+    min-width: 0;
+    padding: 10px 16px;
+    justify-content: center;
+  }
+
+  .number {
+    top: 50%;
+    left: 16px;
+    transform: translateY(-50%);
+    font-size: 22px;
+  }
+
+  .column h2 {
+    margin-left: 48px;
+    margin-bottom: 2px;
+    font-size: 13px;
+  }
+
+  .column p {
+    margin-left: 48px;
+    font-size: 10px;
+  }
+
+  .gallery-container:hover .column:hover {
+    flex-grow: 2;
+  }
+
+  .gallery-container:hover .column:not(:hover) {
+    flex-grow: 0.6;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    transition-duration: 0.01ms !important;
+  }
+}
+
+@media (hover: none) {
+  .gallery-container:has(.column.is-active) .column:not(.is-active) {
+    flex-grow: 0.6;
+    filter: brightness(0.6);
+  }
+  .gallery-container .column.is-active {
+    flex-grow: 2;
+    filter: brightness(1);
+  }
+}
